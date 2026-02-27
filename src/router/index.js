@@ -1,25 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { h } from 'vue'
-
-function page(title) {
-  return {
-    name: `${title}Page`,
-    render() {
-      return h('div', { class: 'p-6' }, [
-        h('h1', { style: 'font-size: 24px; margin-bottom: 8px;' }, title),
-        h('p', 'Placeholder page (we will replace this next).'),
-      ])
-    },
-  }
-}
+import Home from '../views/Home.vue'
+import Book from '../views/Book.vue'
+import AddBook from '../views/AddBook.vue'
+import EditBook from '../views/EditBook.vue'
+import About from '../views/About.vue'
 
 const routes = [
-  { path: '/', name: 'home', component: page('Home') },
-  { path: '/about', name: 'about', component: page('About') },
-  { path: '/books/add', name: 'addBook', component: page('Add Book') },
-  { path: '/books/:id', name: 'book', component: page('Book Detail') },
+  { path: '/', name: 'home', component: Home },
+  { path: '/about', name: 'about', component: About },
+  { path: '/books/add', name: 'addBook', component: AddBook },
+  { path: '/books/:id', name: 'book', component: Book, props: true },
   // fixed duplicate route name from old app:
-  { path: '/books/:id/edit', name: 'editBook', component: page('Edit Book') },
+  { path: '/books/:id/edit', name: 'editBook', component: EditBook, props: true },
 ]
 
 const router = createRouter({

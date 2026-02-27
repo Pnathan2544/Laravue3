@@ -6,6 +6,7 @@ import App from './App.vue'
 import router from './router'
 import apolloClient from './lib/apollo'
 
+
 const app = createApp({
   setup() {
     provide(DefaultApolloClient, apolloClient)
