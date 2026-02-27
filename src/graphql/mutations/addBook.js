@@ -1,0 +1,26 @@
+import { gql } from '@apollo/client/core'
+
+export const ADD_BOOK_MUTATION = gql`
+  mutation AddBook(
+    $title: String!
+    $author: String!
+    $image: String
+    $link: String
+    $description: String
+    $featured: Boolean
+    $category: Int!
+  ) {
+    createBook(
+      title: $title
+      author: $author
+      image: $image
+      link: $link
+      description: $description
+      featured: $featured
+      category: $category
+    ) {
+      id
+      title
+    }
+  }
+`

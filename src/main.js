@@ -1,11 +1,17 @@
-import { createApp } from 'vue'
+import { createApp, h, provide } from 'vue'
 import { createPinia } from 'pinia'
+import { DefaultApolloClient } from '@vue/apollo-composable'
+
 import App from './App.vue'
 import router from './router'
+import apolloClient from './lib/apollo'
 
-import './style.css' // keep Vite default for now
-
-const app = createApp(App)
+const app = createApp({
+  setup() {
+    provide(DefaultApolloClient, apolloClient)
+    return () => h(App)
+  },
+})
 
 app.use(createPinia())
 app.use(router)
