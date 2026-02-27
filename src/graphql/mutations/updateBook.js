@@ -19,7 +19,7 @@ export const UPDATE_BOOK_MUTATION = gql`
       link: $link
       description: $description
       featured: $featured
-      category: $category
+      category_id: $category
     ) {
       id
       title
